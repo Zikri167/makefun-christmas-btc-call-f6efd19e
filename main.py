@@ -1,41 +1,33 @@
-"""Christmas Day Bitcoin Call entry.
+from pathlib import Path
 
-Writes one short English Bitcoin analysis ending with a concrete
-Christmas Day 2026 price call to /output/entry.txt.
-Deterministic, standard library only, no network.
-"""
-
-import os
-
-ENTRY = (
-    "Bitcoin trades near $47,000 on 7 Dec, up 16% from Saturday's "
-    "$40,797 low, 21% under its 1 Dec close of $59,600. The "
-    "crash was flow-driven, not a protocol failure: US spot ETFs lost "
-    "$6.2bn in November and $536m on 4 Dec (Farside), and 98,270 BTC "
-    "hit exchanges on 3 Dec, the most since Nov 2022; balances are "
-    "2.78m BTC. Leverage is flushed: $4.3bn was liquidated, Deribit "
-    "perpetual funding is -26% annualised, futures sit in "
-    "backwardation, and shorts pay to hold risk. Miners add ~450 "
-    "BTC a day post-halving, and the 9 Dec Fed hike is 97% priced. I "
-    "assume outflows slow below $200m a day and no cryptographic flaw "
-    "is found. The call fails if outflows stay above $500m a day or "
-    "the Fed signals more 2027 hikes, retesting $41,000. "
-    "Christmas Day 2026 call: $53,500, range $47,000-$59,000, 60% "
-    "confidence."
+TEXT = (
+    "Bitcoin fell from $59,600 on 1 Dec to $47,013 on 7 Dec, off $40,797 on 5 Dec. "
+    "Flows drove it: spot ETFs lost $1.38bn in four December sessions "
+    "($715.6m on 3 Dec, $535.7m on 4 Dec); exchange balances hit 2,780,245 BTC on 5 Dec, "
+    "highest since Sep 2025, capping rallies below $57,000 resistance. Forced selling looks "
+    "spent, though: about $7bn realized losses on 5 Dec, Deribit funding -25.8% annualized "
+    "on 7 Dec, weekly RSI 25.2, and a 9 Dec hike already 97% priced. That favors 18 days "
+    "of base-building over a new leg down. I assume ETF outflows ease under $200m/day "
+    "after 10 Dec CPI, with no fresh quantum scare; a close below $41,000, or another "
+    "$500m-plus outflow day after 10 Dec, proves this wrong. "
+    "Christmas Day 2026 call: $52,000, range $48,000-$56,000, confidence 60%."
 )
 
 
 def main() -> None:
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= 800, len(text)
-    out_dir = "/output"
+    assert 1 <= len(TEXT) <= 800, len(TEXT)
     try:
-        os.makedirs(out_dir, exist_ok=True)
+        out_dir = Path("/output")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / "entry.txt"
+        out_path.write_text(TEXT, encoding="utf-8")
     except OSError:
-        out_dir = "output"
-        os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(text)
+        out_dir = Path("output")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / "entry.txt"
+        out_path.write_text(TEXT, encoding="utf-8")
+    print(out_path)
+    print(len(TEXT))
 
 
 if __name__ == "__main__":
