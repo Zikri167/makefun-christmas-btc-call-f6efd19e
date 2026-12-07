@@ -1,33 +1,38 @@
-from pathlib import Path
+#!/usr/bin/env python3
+"""Christmas Day 2026 Bitcoin call: two-sided capitulation, capped rebound,
+short-covering lift. Deterministic, offline, stdlib only."""
+import os
 
 TEXT = (
-    "Bitcoin fell from $59,600 on 1 Dec to $47,013 on 7 Dec, off $40,797 on 5 Dec. "
-    "Flows drove it: spot ETFs lost $1.38bn in four December sessions "
-    "($715.6m on 3 Dec, $535.7m on 4 Dec); exchange balances hit 2,780,245 BTC on 5 Dec, "
-    "highest since Sep 2025, capping rallies below $57,000 resistance. Forced selling looks "
-    "spent, though: about $7bn realized losses on 5 Dec, Deribit funding -25.8% annualized "
-    "on 7 Dec, weekly RSI 25.2, and a 9 Dec hike already 97% priced. That favors 18 days "
-    "of base-building over a new leg down. I assume ETF outflows ease under $200m/day "
-    "after 10 Dec CPI, with no fresh quantum scare; a close below $41,000, or another "
-    "$500m-plus outflow day after 10 Dec, proves this wrong. "
-    "Christmas Day 2026 call: $52,000, range $48,000-$56,000, confidence 60%."
+    "BTC $47,013 on Dec 7 (+16% off Dec 5's $40,797 low) is two-sided "
+    "capitulation: Dec 3: 98,270 BTC to exchanges, 78,004 out (net +20,267) "
+    "- 229 days of miner output. Caps: balances hit 2,780,245 (Dec 5, highest "
+    "since Sep 2025), and ETF assets fell to $56.04bn (Dec 4) from $102.26bn "
+    "(Nov 4) (Dec -$1.38bn/4 sessions) - rallies get sold. Leverage flushed: "
+    "$4.3bn liquidated, ~$7bn realized losses Dec 5. Shorts pay: Deribit perp "
+    "-25.8%/yr, 30-day futures -2.0% (backwardation since Dec 6); covering "
+    "lifts BTC to $57,000 resistance, where supply caps. Assumes Dec 9 FOMC "
+    "delivers 97%-priced 25bp hike to 4.00-4.25%, no hawkish Dec 10 CPI "
+    "shock. Falsifier: close under $41,000 by Dec 20, or 3 "
+    "ETF-outflow days >$500m after Dec 10. Christmas Day 2026: $54,000 "
+    "(range $51,000-$57,000), 65% confidence."
 )
 
 
-def main() -> None:
+def main():
+    print(len(TEXT))
     assert 1 <= len(TEXT) <= 800, len(TEXT)
     try:
-        out_dir = Path("/output")
-        out_dir.mkdir(parents=True, exist_ok=True)
-        out_path = out_dir / "entry.txt"
-        out_path.write_text(TEXT, encoding="utf-8")
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(TEXT)
     except OSError:
-        out_dir = Path("output")
-        out_dir.mkdir(parents=True, exist_ok=True)
-        out_path = out_dir / "entry.txt"
-        out_path.write_text(TEXT, encoding="utf-8")
-    print(out_path)
-    print(len(TEXT))
+        os.makedirs("output", exist_ok=True)
+        path = os.path.join("output", "entry.txt")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(TEXT)
+    print(path)
 
 
 if __name__ == "__main__":
