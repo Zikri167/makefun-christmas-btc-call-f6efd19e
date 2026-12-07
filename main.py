@@ -1,39 +1,35 @@
-"""Christmas Day 2026 Bitcoin call — entry text generator.
+"""Christmas Day 2026 Bitcoin call entry.
 
-Prints the entry length, checks it fits the 800-character limit, and
-writes the entry to the output file the bounty runner reads.
+Writes one short English analysis ending in a dated price call.
 """
-import os
 
 TEXT = (
-    "BTC $47,569 on Dec 7 (11:55 UTC), up 17%+ from Dec 5's $40,797 low. "
-    "The flush is paid for: record realized losses hit $4B on Dec 3 "
-    "and $5B on Dec 4 (Glassnode), and open interest fell $20.03B (Dec 2) "
-    "to $14.49B (Dec 7), lowest since Dec 2024. Shorts are the fuel: "
-    "Dec 7 funding averaged -8.3%/yr, 63% of 24h liquidations ($580.8M) "
-    "were shorts, and +5% liquidates $93.66M of shorts vs $48.33M of "
-    "longs on -5%, toward the $52,457 cluster, $57,000 resistance. "
-    "Supply caps it: spot ETFs shed $535.6M on Dec 4 (-$1.38B in 4 "
-    "sessions); exchange balances hit 2,780,245 BTC on Dec 5. "
-    "Assumes a 25bp Dec 9 FOMC hike (95-96% priced) and slowing "
-    "outflows. Wrong if Dec 7-8 ETF outflows top $500M and BTC closes "
-    "below $46,403. Christmas Day 2026 call: $54,000, range "
-    "$50,500-$57,000, 60% confidence."
+    "BTC $47,569 Dec 7 (+17% off $40,797 Dec 5 low): capped rebound. "
+    "Dec 3: 98,270 to exchanges, 78,004 out (net +20,267) = 229 miner-output "
+    "days; balances 2,780,245 Dec 5, highest since Sep 2025; ETF assets "
+    "$102.26B to $56.04B (Nov 4-Dec 4), Dec -$1.38B/4 sessions. Record "
+    "Glassnode realized losses: $4B Dec 3, $5B Dec 4 ($9B/2 days); OI "
+    "$20.03B-$14.49B Dec 2-7, lowest since Dec 2024. Squeeze: funding "
+    "-8.3%/yr (16 exchanges), Deribit perp -21.2%, 30-day -1.3% "
+    "backwardation since Dec 6; +5% liquidates $93.66M shorts, -5% $48.33M "
+    "longs, $52,457 cluster, $57,000 resistance. Assumes Dec 9 FOMC 25bp "
+    "hike to 4.00-4.25% (95-96% priced), no Dec 10 CPI shock. Wrong if close "
+    "<$40,797 by Dec 20 or 3 ETF outflow days >$500M after Dec 10. "
+    "Christmas Day 2026: $54,000 (range $51,000-$57,000), 65% confidence."
 )
 
 
 def main():
-    n = len(TEXT)
-    print(n)
-    assert 1 <= n <= 800, f"entry length {n} outside 1..800"
-    primary = "/output/entry.txt"
+    print(len(TEXT))
+    assert 1 <= len(TEXT) <= 800, len(TEXT)
     try:
-        os.makedirs(os.path.dirname(primary), exist_ok=True)
-        with open(primary, "w", encoding="utf-8") as fh:
+        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
             fh.write(TEXT)
     except OSError:
+        import os
+
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as fh:
+        with open("output/entry.txt", "w", encoding="utf-8") as fh:
             fh.write(TEXT)
 
 
